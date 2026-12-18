@@ -274,7 +274,7 @@
     const t = $('#top');
     const back = opts.back ? `<button class="ib" data-top="back" aria-label="Back">${ic('back')}</button>` : '';
     const title = opts.brand
-      ? `<div class="brand"><span class="logo-dot"><img src="assets/logo-white.svg" alt=""></span><div><b>EGY<span>Plasma</span></b><small>Staff</small></div></div>`
+      ? `<div class="brand"><span class="logo-dot"><img src="assets/logo-white.png" alt=""></span><div><b>EGY<span>Plasma</span></b><small>Staff</small></div></div>`
       : `<h1>${esc(opts.title || '')}${opts.sub ? `<small>${esc(opts.sub)}</small>` : ''}</h1>`;
     const act = (opts.actions || []).map(a => `<button class="ib" data-top="${a.id}" aria-label="${esc(a.label)}">${ic(a.icon)}</button>`).join('');
     t.innerHTML = `<div class="top-row">${back}${title}${act}</div>`;
@@ -331,7 +331,7 @@
     $('#top').innerHTML = ''; $('#top').hidden = true; $('#tabs').hidden = true; $('#net').hidden = true;
     view().className = 'view no-tabs'; view().style.padding = '0';
     view().innerHTML = `<div class="login">
-      <div class="login-logo"><span class="logo-dot"><img src="assets/logo-white.svg" alt=""></span><div><b>EGY<span>Plasma</span></b><small>Staff app</small></div></div>
+      <div class="login-logo"><span class="logo-dot"><img src="assets/logo-white.png" alt=""></span><div><b>EGY<span>Plasma</span></b><small>Staff app</small></div></div>
       <h2>Sign in</h2><p class="lead">Use your staff account of the EGYPlasma admin board.</p>
       <form class="card" id="lf" autocomplete="on">
         ${msg ? `<div class="note warn" style="margin-bottom:14px">${esc(msg)}</div>` : ''}

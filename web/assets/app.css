@@ -34,7 +34,7 @@ a { color: var(--brand); }
 .brand b span { font-weight: 300; }
 .brand small { display: block; font-size: .72rem; opacity: .75; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
 .logo-dot { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; background: rgba(255, 255, 255, .14); flex: none; }
-.logo-dot img { width: 24px; height: 24px; }
+.logo-dot img { width: auto; height: 28px; }
 
 .net { position: sticky; top: calc(var(--sat) + 64px); z-index: 25; display: flex; align-items: center; gap: 10px; padding: 9px 14px; font-size: .86rem; font-weight: 600;
        color: var(--warn); background: var(--warn-bg); border-bottom: 1px solid var(--warn-line); }
@@ -165,7 +165,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--brand); backgrou
          background: radial-gradient(700px 420px at 85% -10%, #8a35d1 0%, rgba(138, 53, 209, 0) 60%), linear-gradient(160deg, #1a002e 0%, #3d0066 55%, #55128a 100%); }
 .login-logo { display: flex; align-items: center; gap: 12px; margin-bottom: 26px; }
 .login-logo .logo-dot { width: 54px; height: 54px; border-radius: 16px; }
-.login-logo .logo-dot img { width: 34px; height: 34px; }
+.login-logo .logo-dot img { width: auto; height: 40px; }
 .login-logo b { font-size: 1.7rem; font-weight: 800; letter-spacing: -.5px; } .login-logo b span { font-weight: 300; }
 .login-logo small { display: block; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; opacity: .75; font-weight: 700; }
 .login h2 { margin: 0 0 6px; font-size: 1.5rem; } .login p.lead { margin: 0 0 22px; opacity: .82; }
