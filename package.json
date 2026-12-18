@@ -1,0 +1,31 @@
+{
+  "name": "egyplasma-staff-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EGYPlasma Staff app (Android & iOS) - follow the events and applicants and take the attendance; data from register.egyplasma.com",
+  "scripts": {
+    "sync": "node scripts/build-web.mjs && cap sync",
+    "assets": "capacitor-assets generate --iconBackgroundColor '#3d0066' --iconBackgroundColorDark '#3d0066' --splashBackgroundColor '#3d0066' --splashBackgroundColorDark '#1a0029'",
+    "android": "cap open android",
+    "ios": "cap open ios",
+    "build:web": "node scripts/build-web.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/browser": "^9.0.2",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/ios": "^9.1.1",
+    "@capacitor/network": "^9.0.2",
+    "@capacitor/preferences": "^9.0.2",
+    "@capacitor/share": "^9.0.2",
+    "@capacitor/splash-screen": "^9.0.2",
+    "@capacitor/status-bar": "^9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.1.1"
+  },
+  "egyApi": "https://register.egyplasma.com/admin/applicants/app_api.php"
+}

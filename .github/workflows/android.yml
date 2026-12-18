@@ -1,0 +1,78 @@
+# Builds the EGYPlasma Staff Android app in the cloud — no Android Studio needed.
+# Run it: GitHub → Actions → "Build Android app" → Run workflow. Download the result under "Artifacts".
+#  • Always:  EGYPlasma-Staff-debug.apk  (install directly on phones for testing)
+#  • With signing secrets (see APP_GUIDE.md): EGYPlasma-Staff-release.apk + EGYPlasma-Staff-release.aab (Google Play)
+name: Build Android app
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ['v*']
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      # The GitHub runner already includes the Android SDK (ANDROID_HOME); Gradle fetches any missing parts.
+
+      - name: Check the uploaded files
+        run: |
+          for f in package.json capacitor.config.json android/gradlew android/app/build.gradle web/index.html web/assets/app.js; do
+            if [ ! -f "$f" ]; then echo "::error::Missing $f — upload it to the repository (see APP_GUIDE.md)"; exit 1; fi
+          done
+
+      # web/ holds the app pages; they are built into the app so it opens without internet.
+      - name: Install, build pages and sync
+        run: |
+          npm install --no-audit --no-fund
+          npm run build:web
+          npx cap sync android
+
+      - name: Prepare signing key
+        id: sign
+        env:
+          KEYSTORE_B64: ${{ secrets.EG_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/staff-key.jks"
+            echo "file=$RUNNER_TEMP/staff-key.jks" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build
+        working-directory: android
+        env:
+          EG_VERSION_CODE: ${{ github.run_number }}
+          EG_VERSION_NAME: 1.0.${{ github.run_number }}
+          EG_KEYSTORE_FILE: ${{ steps.sign.outputs.file }}
+          EG_KEYSTORE_PASSWORD: ${{ secrets.EG_KEYSTORE_PASSWORD }}
+          EG_KEY_ALIAS: ${{ secrets.EG_KEY_ALIAS }}
+          EG_KEY_PASSWORD: ${{ secrets.EG_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          ./gradlew --no-daemon assembleDebug
+          mkdir -p ../out
+          cp app/build/outputs/apk/debug/app-debug.apk ../out/EGYPlasma-Staff-debug.apk
+          if [ -n "$EG_KEYSTORE_FILE" ]; then
+            ./gradlew --no-daemon assembleRelease bundleRelease
+            cp app/build/outputs/apk/release/app-release.apk ../out/EGYPlasma-Staff-release.apk
+            cp app/build/outputs/bundle/release/app-release.aab ../out/EGYPlasma-Staff-release.aab
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EGYPlasma-Staff-android-${{ github.run_number }}
+          path: out/*

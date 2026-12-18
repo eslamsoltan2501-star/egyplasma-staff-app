@@ -1,0 +1,28 @@
+{
+  "appId": "com.egyplasma.staff",
+  "appName": "EGYPlasma Staff",
+  "webDir": "www",
+  "appendUserAgent": "EGYPlasmaStaffApp/1.0",
+  "backgroundColor": "#f5f2f8",
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "ios": {
+    "contentInset": "never"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 900,
+      "launchAutoHide": true,
+      "backgroundColor": "#3d0066",
+      "showSpinner": false,
+      "androidScaleType": "CENTER_CROP"
+    },
+    "StatusBar": {
+      "overlaysWebView": false,
+      "style": "DARK",
+      "backgroundColor": "#2a0047"
+    }
+  }
+}
